@@ -1,10 +1,13 @@
 import Link from "next/link";
+import type { Route } from "next";
+import type { UrlObject } from "url";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type LinkButtonVariant = "primary" | "secondary";
 
-type LinkButtonProps = ComponentProps<typeof Link> & {
+type LinkButtonProps<T extends string> = Omit<ComponentProps<typeof Link>, "href"> & {
+  href: Route<T> | UrlObject;
   variant?: LinkButtonVariant;
   icon?: ReactNode;
 };
@@ -15,13 +18,13 @@ const variants: Record<LinkButtonVariant, string> = {
     "border border-slate-300 bg-white text-ink-950 hover:bg-slate-100 focus-visible:outline-slate-500"
 };
 
-export function LinkButton({
+export function LinkButton<T extends string>({
   className,
   children,
   variant = "primary",
   icon,
   ...props
-}: LinkButtonProps) {
+}: LinkButtonProps<T>) {
   return (
     <Link
       className={cn(

@@ -19,7 +19,7 @@ export function LinkDashboard() {
   }
 
   return (
-    <AppShell>
+    <AppShell activePage="links">
       <div className="mb-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-signal-500">
           URL operations

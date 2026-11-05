@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     default: "Shortner",
     template: "%s | Shortner"
   },
-  description: "Production-ready URL shortener with analytics."
+  description: "Create short links, generate free QR codes, and view request analytics."
 };
 
 export default function RootLayout({
