@@ -1,5 +1,5 @@
 {
-  "name": "@url-shortner/frontend",
+  "name": "@url-shortner/client",
   "version": "1.0.0",
   "private": true,
   "scripts": {

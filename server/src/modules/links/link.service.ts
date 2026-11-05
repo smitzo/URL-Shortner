@@ -18,7 +18,7 @@ const MAX_CODE_ATTEMPTS = 8;
 async function recordAuditEvent(
   linkId: string,
   action: string,
-  changes: Record<string, unknown>
+  changes: Prisma.InputJsonObject
 ) {
   await prisma.linkAuditEvent.create({
     data: {
