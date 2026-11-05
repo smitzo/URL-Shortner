@@ -87,7 +87,7 @@ export function StaticQrGenerator() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="space-y-6">
           <Panel title="Where should your QR open?" description="Use the complete link to your destination.">
-            <form noValidate onSubmit={handleGenerate} className="space-y-6">
+            <form aria-label="Static QR generator" noValidate onSubmit={handleGenerate} className="space-y-6">
               <Field
                 id="qr-destination"
                 label="Destination URL"

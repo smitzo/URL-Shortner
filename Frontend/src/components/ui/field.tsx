@@ -27,8 +27,8 @@ export function Field(props: FieldProps) {
   const describedBy = error ? `${controlProps.id}-error` : hint ? `${controlProps.id}-hint` : undefined;
 
   return (
-    <label className="block">
-      <span className="text-sm font-medium text-ink-900">{label}</span>
+    <div className="block">
+      <label htmlFor={controlProps.id} className="text-sm font-medium text-ink-900">{label}</label>
       {multiline ? (
         <textarea
           className={cn(controlClass, "min-h-24 resize-y", className)}
@@ -53,6 +53,6 @@ export function Field(props: FieldProps) {
           {hint}
         </span>
       ) : null}
-    </label>
+    </div>
   );
 }
