@@ -25,6 +25,15 @@ const config: Config = {
       boxShadow: {
         soft: "0 1px 2px rgb(0 0 0 / 0.03)"
       },
+      keyframes: {
+        rise: {
+          from: { opacity: "0", transform: "translateY(14px)" },
+          to: { opacity: "1", transform: "translateY(0)" }
+        }
+      },
+      animation: {
+        rise: "rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both"
+      },
       gridTemplateColumns: {
         "20": "repeat(20, minmax(0, 1fr))"
       }

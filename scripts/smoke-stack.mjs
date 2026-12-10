@@ -15,6 +15,11 @@ await json("/ready");
 const page = await fetch(new URL("/qr", clientUrl));
 assert.equal(page.status, 200);
 assert.match(await page.text(), /Create a QR code/);
+for (const [path, text] of [["/", /See every click/], ["/links", /Create short link/]]) {
+  const clientPage = await fetch(new URL(path, clientUrl));
+  assert.equal(clientPage.status, 200, `${path}: HTTP ${clientPage.status}`);
+  assert.match(await clientPage.text(), text);
+}
 
 const { data: link } = await json("/api/links", {
   method: "POST",
@@ -45,5 +50,5 @@ try {
 }
 const disabled = await fetch(link.shortUrl, { redirect: "manual" });
 assert.equal(disabled.status, 410);
-console.log("Stack verified: QR page, database readiness, link creation, redirect, metadata, audit and disable.");
+console.log("Stack verified: landing, links and QR pages, database readiness, link creation, redirect, metadata, audit and disable.");
 console.log("One disabled test link was retained in the local database.");

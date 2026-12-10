@@ -6,7 +6,7 @@ export default function NotFoundPage() {
   return (
     <AppShell>
       <Panel title="Page not found" description="That route does not exist in Shortner.">
-        <LinkButton href="/">Back to dashboard</LinkButton>
+        <LinkButton href="/links">Back to links</LinkButton>
       </Panel>
     </AppShell>
   );

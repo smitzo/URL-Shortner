@@ -6,7 +6,7 @@ export default function AnalyticsNotFound() {
   return (
     <AppShell>
       <Panel title="Analytics page unavailable" description="The requested analytics page could not be opened.">
-        <LinkButton href="/">Back to links</LinkButton>
+        <LinkButton href="/links">Back to links</LinkButton>
       </Panel>
     </AppShell>
   );

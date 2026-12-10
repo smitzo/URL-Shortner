@@ -42,7 +42,8 @@ docker compose up --build --wait
 
 Open:
 
-- App and short-link creation: http://localhost:3000
+- Landing page: http://localhost:3000
+- Short-link creation and library: http://localhost:3000/links
 - Free QR generator: http://localhost:3000/qr
 - API readiness: http://localhost:5000/ready
 - PostgreSQL for local tools: localhost:5433 (`postgres` / `postgres`, database `url_shortner`)
@@ -51,7 +52,7 @@ Compose waits for PostgreSQL, applies Prisma migrations, and starts the server
 and client with health checks. The development defaults are bound to localhost.
 No separate Node installation or environment file is needed for this route.
 
-Try a URL in the QR generator, download PNG/SVG, and scan the result. On the home
+Try a URL in the QR generator, download PNG/SVG, and scan the result. On the links
 page, create a short link, open it, then use its analytics page to change metadata
 or disable the link. Static QR generation is free and requires no account;
 accounts, paid editing, and billing are later milestones.

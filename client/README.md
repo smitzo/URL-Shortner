@@ -11,7 +11,8 @@ npm ci
 npm run dev:client
 ```
 
-Open `/` for short links or `/qr` for the free static QR generator.
+Open `/` for the landing page, `/links` for short links or `/qr` for the free
+static QR generator.
 
 ## Static QR Generator
 
@@ -51,7 +52,9 @@ on port 3107. It needs no running backend or database. It exercises desktop and
 mobile Chromium layouts, downloads both image formats, and decodes them using
 jsQR independently of the QR encoder. SVG is rasterized with Sharp for decoding.
 It also verifies invalid input, stale-preview prevention, canvas failure,
-navigation, and generation/downloads while offline.
+navigation, and generation/downloads while offline. The landing suite checks the
+hero, its links to `/links` and `/qr`, keyboard focus, horizontal overflow and
+that the page makes no API or third-party requests.
 
 If Google Chrome is already installed, use it without downloading Chromium:
 
@@ -76,6 +79,7 @@ actual print proof.
 
 - `src/app`: Next.js routes and route-level loading states.
 - `src/components`: shared UI and app shell components.
+- `src/features/landing`: public landing page and its static product illustration.
 - `src/features/links`: link creation workflow.
 - `src/features/analytics`: analytics and management dashboard.
 - `src/features/qr`: public static QR generation, preview, and downloads.

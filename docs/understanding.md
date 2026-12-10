@@ -1186,11 +1186,11 @@ The frontend includes `src/features/links/link-dashboard.tsx`.
 
 What this is:
 
-It is the home page product experience. It composes the app shell, create form, created-link result, and recent-links panel.
+It is the links workspace served at `/links`. It composes the app shell, create form, created-link result, and recent-links panel.
 
 Why it exists:
 
-The first screen should be the usable tool, not a marketing landing page. Users arrive to shorten a URL, so the create workflow is immediately available.
+Users who arrive to shorten a URL need the create workflow immediately. The public landing page at `/` introduces links, analytics, QR generation and redirect safeguards, and its primary actions lead straight to `/links` and `/qr`, so the tool is one click away.
 
 How it works:
 

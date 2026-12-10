@@ -25,7 +25,7 @@ export function AppShell({ children, showApiStatus = true, activePage }: AppShel
         <p className="mb-2 mt-9 hidden px-3 text-xs font-medium text-slate-500 lg:block">Workspace</p>
         <nav aria-label="Main navigation" className="mt-5 flex flex-wrap gap-1 text-sm text-slate-500 lg:mt-0 lg:flex-col">
             <Link
-              href="/"
+              href="/links"
               aria-current={activePage === "links" ? "page" : undefined}
               className="inline-flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:bg-slate-100 aria-[current=page]:font-medium aria-[current=page]:text-ink-950"
             >

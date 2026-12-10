@@ -40,8 +40,17 @@ contract is in [qr-generation.md](qr-generation.md).
 
 ## Build and container artifacts
 
+Client routes are `/` (static public landing), `/links` (link workspace), `/qr`
+(static QR builder) and `/analytics/[code]`. Short-link redirects are served by
+the Express server on the API origin (`GET /:code`), not by Next.js, so client
+routes and short codes do not share a namespace. The landing is a server-rendered
+static page: its product illustration uses sample data and a QR matrix computed
+at build time, so it needs neither the API nor client JavaScript beyond the
+framework runtime.
+
 The client shares one neutral visual system across link management, analytics
-and the QR builder. Inter is bundled locally with its license, preserving the
+and the QR builder. The landing reuses its Inter type, tag chips and controls
+on a dark ink surface with a violet accent taken from the tag palette. Inter is bundled locally with its license, preserving the
 QR page's lack of third-party requests. Tag colors derive deterministically from
 existing tag strings; colors are presentation only and introduce no database or
 API fields. Recent links remain browser-local records rather than an account
