@@ -40,6 +40,13 @@ contract is in [qr-generation.md](qr-generation.md).
 
 ## Build and container artifacts
 
+The client shares one neutral visual system across link management, analytics
+and the QR builder. Inter is bundled locally with its license, preserving the
+QR page's lack of third-party requests. Tag colors derive deterministically from
+existing tag strings; colors are presentation only and introduce no database or
+API fields. Recent links remain browser-local records rather than an account
+library. Native dialog behavior manages keyboard focus for link creation.
+
 Docker builds use the repository root as context so both workspaces consume the
 same lockfile. The root ignore file excludes local environment files, Git data,
 dependency/build caches, local planning and the user's private requirements.

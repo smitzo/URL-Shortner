@@ -123,6 +123,13 @@ The backend remains the authority; the frontend only gates UI optimistically.
 
 ## Styling Rules
 
-The frontend uses Tailwind utility classes only. There are no custom raw CSS files beyond Tailwind directives in `globals.css`.
+The interface uses a neutral sidebar layout, black primary actions and locally
+hosted Inter. Its font file and Open Font License are in `src/app/fonts/`, so
+rendering and builds do not depend on a font CDN. Global CSS provides the QR
+preview pattern and reduced-motion behavior; components use Tailwind utilities.
 
-UI primitives live in `src/components/ui` so forms, panels, buttons, and status badges remain consistent.
+UI primitives live in `src/components/ui`. Existing link tags use a consistent
+pastel palette across draft forms, created links, the searchable recent-link
+library and management pages. The same label keeps its color without storing
+presentation fields in the API. The library contains links created in this
+browser; clearing its history does not disable the actual redirects.

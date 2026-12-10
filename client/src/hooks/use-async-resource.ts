@@ -15,6 +15,8 @@ export function useAsyncResource<TData>(
   dependencies: DependencyList
 ) {
   const requestId = useRef(0);
+  const loader = useRef(load);
+  loader.current = load;
   const [state, setState] = useState<AsyncState<TData>>({
     data: null,
     error: null,
@@ -38,7 +40,7 @@ export function useAsyncResource<TData>(
     }));
 
     try {
-      const data = await load();
+      const data = await loader.current();
 
       if (requestId.current === currentRequest) {
         setState({
@@ -58,12 +60,14 @@ export function useAsyncResource<TData>(
         }));
       }
     }
-  }, [enabled, load]);
+    // The caller supplies the resource identity; inline loader functions change every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, ...dependencies]);
 
   useEffect(() => {
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, refresh, ...dependencies]);
+    return () => { requestId.current += 1; };
+  }, [refresh]);
 
   return {
     ...state,

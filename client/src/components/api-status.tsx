@@ -11,22 +11,22 @@ export function ApiStatus() {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset",
+        "inline-flex items-center gap-2 text-xs",
         online
-          ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+          ? "text-slate-500"
           : health.error
-            ? "bg-red-50 text-red-700 ring-red-200"
-            : "bg-slate-100 text-slate-500 ring-slate-200"
+            ? "text-red-700"
+            : "text-slate-500"
       )}
-      title={health.error ?? "Backend API status"}
+      title={health.error ?? "Shortner service status"}
     >
       <span
         className={cn(
-          "h-2 w-2 rounded-full",
+          "h-1.5 w-1.5 rounded-full",
           online ? "bg-emerald-500" : health.error ? "bg-red-500" : "bg-slate-400"
         )}
       />
-      {online ? "API online" : health.error ? "API offline" : "Checking API"}
+      {online ? "Service online" : health.error ? "Service unavailable" : "Checking service"}
     </span>
   );
 }

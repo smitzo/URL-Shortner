@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { CreatedLink } from "@/types/api";
+import type { CreatedLink, PublicLink } from "@/types/api";
 
 const storageKey = "shortner.recent-links.v1";
 const maxRecentLinks = 8;
@@ -46,9 +46,19 @@ export function useRecentLinks() {
     window.localStorage.removeItem(storageKey);
   }, []);
 
+  const updateLink = useCallback((link: PublicLink) => {
+    setLinks((current) => {
+      if (!current.some((item) => item.code === link.code)) return current;
+      const next = current.map((item) => item.code === link.code ? { ...item, ...link } : item);
+      writeRecentLinks(next);
+      return next;
+    });
+  }, []);
+
   return {
     links,
     addLink,
+    updateLink,
     clearLinks
   };
 }

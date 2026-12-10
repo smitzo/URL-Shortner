@@ -5,6 +5,7 @@ import { CheckIcon } from "@heroicons/react/20/solid";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Panel } from "@/components/ui/panel";
+import { TagList } from "@/components/ui/tag";
 import { updateLinkMetadata } from "@/lib/links-api";
 import type { PublicLink } from "@/types/api";
 import { useMutationQueue } from "@/hooks/use-mutation-queue";
@@ -62,13 +63,13 @@ export function MetadataEditor({ link, adminKey, enabled, onUpdated }: MetadataE
   }
 
   return (
-    <Panel title="Metadata" description="Edit safe owner-managed fields without changing the destination.">
+    <Panel title="Link details" description="Update the title, tags and expiration.">
       <form className="space-y-4" onSubmit={handleSubmit}>
         <Field
           id="metadataTitle"
           label="Title"
           value={title}
-        disabled={!enabled || !link || mutationQueue.pending}
+          disabled={!enabled || !link || mutationQueue.pending}
           onChange={(event) => setTitle(event.target.value)}
         />
         <Field
@@ -95,6 +96,7 @@ export function MetadataEditor({ link, adminKey, enabled, onUpdated }: MetadataE
           disabled={!enabled || !link}
           onChange={(event) => setExpiresAt(event.target.value)}
         />
+        <TagList tags={tags.split(",")} />
         {message ? <p className="text-sm font-medium text-slate-600">{message}</p> : null}
         <Button type="submit" loading={saving} disabled={!enabled || !link} icon={<CheckIcon className="h-4 w-4" />}>
           Save metadata

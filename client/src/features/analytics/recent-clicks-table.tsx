@@ -13,7 +13,7 @@ export function RecentClicksTable({ clicks }: { clicks: RecentClick[] }) {
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead>
-              <tr className="text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <tr className="text-left text-xs font-medium text-slate-500">
                 <th className="py-2 pr-4">Time</th>
                 <th className="px-4 py-2">Referrer</th>
                 <th className="px-4 py-2">Browser</th>

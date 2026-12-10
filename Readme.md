@@ -131,7 +131,7 @@ exports and offline generation independently of the backend.
 
 ## Documentation
 
-Read [understanding.md](./understanding.md) for detailed explanations of the architecture, backend choices, database design, security rules, and API behavior.
+Read [understanding.md](docs/understanding.md) for detailed explanations of the architecture, backend choices, database design, security rules, and API behavior.
 
 The API contract is documented in [docs/openapi.yaml](./docs/openapi.yaml).
 

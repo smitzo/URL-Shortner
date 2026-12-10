@@ -1,23 +1,29 @@
 import type { Config } from "tailwindcss";
 import forms from "@tailwindcss/forms";
+import colors from "tailwindcss/colors";
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "Arial", "sans-serif"],
+        mono: ["var(--font-inter)", "Arial", "sans-serif"]
+      },
       colors: {
+        slate: colors.neutral,
         ink: {
-          950: "#111827",
-          900: "#1f2937",
-          700: "#374151"
+          950: "#171717",
+          900: "#262626",
+          700: "#404040"
         },
         signal: {
-          500: "#0f766e",
-          600: "#0d9488"
+          500: "#171717",
+          600: "#404040"
         }
       },
       boxShadow: {
-        soft: "0 18px 45px -24px rgb(15 23 42 / 0.38)"
+        soft: "0 1px 2px rgb(0 0 0 / 0.03)"
       },
       gridTemplateColumns: {
         "20": "repeat(20, minmax(0, 1fr))"

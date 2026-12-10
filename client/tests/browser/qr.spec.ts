@@ -137,5 +137,5 @@ test("QR navigation preserves the existing links workflow", async ({ page }) => 
   await page.getByRole("link", { name: "Links", exact: true }).click();
   await expect(page.getByRole("button", { name: "Create short link" })).toBeVisible();
   await page.getByRole("link", { name: "QR codes", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your next destination, ready to scan.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("QR codes");
 });

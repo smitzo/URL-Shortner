@@ -24,7 +24,7 @@ export function AnalyticsSummary({ code, adminKey, enabled }: AnalyticsSummaryPr
   return (
     <Panel
       title="Click analytics"
-      description="Cached briefly and safe to refresh on demand."
+      description="Tracked requests may include bots and link previews."
       action={
         <Button
           variant="ghost"
@@ -95,7 +95,7 @@ export function AnalyticsSummary({ code, adminKey, enabled }: AnalyticsSummaryPr
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-slate-200 p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-xs text-slate-500">{label}</p>
       <p className="mt-2 text-2xl font-semibold text-ink-950">{value}</p>
     </div>
   );

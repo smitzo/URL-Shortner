@@ -15,7 +15,7 @@ type LinkButtonProps<T extends string> = Omit<ComponentProps<typeof Link>, "href
 const variants: Record<LinkButtonVariant, string> = {
   primary: "bg-ink-950 text-white hover:bg-ink-900 focus-visible:outline-ink-950",
   secondary:
-    "border border-slate-300 bg-white text-ink-950 hover:bg-slate-100 focus-visible:outline-slate-500"
+    "border border-slate-200 bg-white text-ink-950 shadow-soft hover:bg-slate-50 focus-visible:outline-slate-500"
 };
 
 export function LinkButton<T extends string>({
@@ -28,7 +28,7 @@ export function LinkButton<T extends string>({
   return (
     <Link
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+        "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:min-h-11",
         variants[variant],
         className
       )}

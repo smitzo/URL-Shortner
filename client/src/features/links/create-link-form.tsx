@@ -6,6 +6,7 @@ import { createShortLink } from "@/lib/links-api";
 import type { CreatedLink, CreateLinkPayload } from "@/types/api";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { TagList } from "@/components/ui/tag";
 
 type CreateLinkFormProps = {
   onCreated: (link: CreatedLink) => void;
@@ -86,10 +87,16 @@ export function CreateLinkForm({ onCreated }: CreateLinkFormProps) {
   }
 
   return (
-    <form className="space-y-5" onSubmit={handleSubmit}>
+    <form aria-label="Create short link" className="space-y-5" noValidate onSubmit={handleSubmit}>
       <Field
         id="targetUrl"
         label="Destination URL"
+        type="url"
+        inputMode="url"
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        autoFocus
         placeholder="https://example.com/very/long/path"
         value={state.targetUrl}
         error={targetUrlError}
@@ -141,8 +148,9 @@ export function CreateLinkForm({ onCreated }: CreateLinkFormProps) {
         value={state.tags}
         onChange={(event) => setState((current) => ({ ...current, tags: event.target.value }))}
       />
+      <TagList tags={state.tags.split(",")} />
       {error ? (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       ) : null}

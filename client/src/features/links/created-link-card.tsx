@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { LinkButton } from "@/components/ui/link-button";
 import { Panel } from "@/components/ui/panel";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { TagList } from "@/components/ui/tag";
 import { readableUrl } from "@/lib/format";
 import type { CreatedLink } from "@/types/api";
 import { useClipboard } from "@/hooks/use-clipboard";
@@ -17,12 +18,12 @@ export function CreatedLinkCard({ link }: CreatedLinkCardProps) {
   const clipboard = useClipboard();
 
   return (
-    <Panel title="Created link" description="Store the admin key somewhere safe. It is shown once here.">
+    <Panel title="Your link is ready" description="Save the admin key. You’ll need it to manage this link.">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={link.shortUrl}
-            className="break-all text-lg font-semibold text-signal-500 hover:text-signal-600"
+            className="break-all text-base font-medium text-ink-950 hover:underline"
             target="_blank"
             rel="noreferrer"
           >
@@ -31,9 +32,10 @@ export function CreatedLinkCard({ link }: CreatedLinkCardProps) {
           <StatusBadge status={link.status} />
         </div>
         <p className="text-sm text-slate-500">Destination: {readableUrl(link.targetUrl)}</p>
-        <div className="rounded-md border border-amber-200 bg-amber-50 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-900">Admin key</p>
-          <p className="mt-1 break-all font-mono text-sm text-amber-950">{link.adminKey}</p>
+        <TagList tags={link.tags} />
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <p className="text-xs font-medium text-slate-500">Admin key · keep this private</p>
+          <p className="mt-1 break-all text-sm text-ink-950">{link.adminKey}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button

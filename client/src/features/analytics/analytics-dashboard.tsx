@@ -1,6 +1,7 @@
 "use client";
 
 import { AppShell } from "@/components/app-shell";
+import { PageHeader } from "@/components/page-header";
 import { Panel } from "@/components/ui/panel";
 import { Field } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
@@ -17,10 +18,12 @@ import { getAnalytics, getAdminSummary } from "@/lib/links-api";
 import { useAsyncResource } from "@/hooks/use-async-resource";
 import type { PublicLink } from "@/types/api";
 import { useState } from "react";
+import { useRecentLinks } from "@/hooks/use-recent-links";
 
 export function AnalyticsDashboard({ code }: { code: string }) {
   const { adminKey, setAdminKey, hasAdminKey } = useAdminKey(code);
   const [editedLink, setEditedLink] = useState<PublicLink | null>(null);
+  const recent = useRecentLinks();
   const analytics = useAsyncResource(
     hasAdminKey,
     () => getAnalytics(code, { adminKey, limit: 25 }),
@@ -33,32 +36,29 @@ export function AnalyticsDashboard({ code }: { code: string }) {
   );
   const activeLink = editedLink ?? summary.data?.link ?? analytics.data?.link ?? null;
 
+  function handleUpdated(link: PublicLink) {
+    setEditedLink(link);
+    recent.updateLink(link);
+  }
+
   return (
-    <AppShell>
-      <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-signal-500">
-          Analytics
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold text-ink-950 sm:text-4xl">
-          Manage `{code}`
-        </h1>
-        <p className="mt-3 max-w-3xl text-base text-slate-600">
-          Review click behavior, update operational metadata, and keep link state under control.
-        </p>
-      </div>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="space-y-6">
-          <LinkOverview code={code} adminKey={adminKey} enabled={hasAdminKey} />
+    <AppShell activePage="analytics">
+      <PageHeader title={`Analytics · ${code}`} description="View tracked requests and manage your link." />
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-5">
+          <LinkOverview code={code} adminKey={adminKey} enabled={hasAdminKey} updatedLink={editedLink} />
           <AnalyticsSummary code={code} adminKey={adminKey} enabled={hasAdminKey} />
           <BreakdownGrid analytics={analytics.data} />
           <RecentClicksTable clicks={analytics.data?.recentClicks ?? []} />
         </div>
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-5">
           <Panel title="Admin key" description="Required for protected analytics and management actions.">
             <div className="space-y-4">
               <Field
                 id="adminKey"
                 label="Admin key"
+                type="password"
+                autoComplete="off"
                 value={adminKey}
                 placeholder="Paste admin key"
                 onChange={(event) => setAdminKey(event.target.value)}
@@ -75,13 +75,13 @@ export function AnalyticsDashboard({ code }: { code: string }) {
             link={activeLink}
             adminKey={adminKey}
             enabled={hasAdminKey}
-            onUpdated={setEditedLink}
+            onUpdated={handleUpdated}
           />
           <StatusControls
             link={activeLink}
             adminKey={adminKey}
             enabled={hasAdminKey}
-            onUpdated={setEditedLink}
+            onUpdated={handleUpdated}
           />
           <AuditTimeline code={code} adminKey={adminKey} enabled={hasAdminKey} />
         </div>

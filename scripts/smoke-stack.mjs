@@ -14,7 +14,7 @@ await json("/health");
 await json("/ready");
 const page = await fetch(new URL("/qr", clientUrl));
 assert.equal(page.status, 200);
-assert.match(await page.text(), /Your next destination, ready to scan/);
+assert.match(await page.text(), /Create a QR code/);
 
 const { data: link } = await json("/api/links", {
   method: "POST",
